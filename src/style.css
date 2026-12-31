@@ -116,14 +116,27 @@ a { color: inherit; text-decoration: none; }
   width: 100%;
 }
 .mahjong-hero.is-shuffled .hero-heading {
-  grid-template-columns: minmax(0, 1fr) 210px;
-  text-align: left;
+  grid-template-columns: minmax(0, 1fr);
+  justify-items: center;
+  text-align: center;
+}
+.mahjong-hero.is-shuffled .hero-heading h1 {
+  max-width: 720px;
+  text-align: center;
+}
+.mahjong-hero.is-shuffled .pottery-doodle {
+  position: absolute;
+  right: 18px;
+  bottom: 118px;
+  width: 190px;
+  opacity: .72;
 }
 .mahjong-hero.is-shuffled .hero-footer {
   justify-content: center;
   gap: 24px;
-  text-align: left;
+  text-align: center;
 }
+.mahjong-hero.is-shuffled .hero-footer > p { text-align: center; }
 .mahjong-hero.is-shuffled .profile-links {
   justify-content: center;
 }
