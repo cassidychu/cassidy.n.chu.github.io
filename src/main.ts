@@ -1,6 +1,6 @@
 import './style.css'
 
-const logoUrl = `${import.meta.env.BASE_URL}cassidy-stamp-logo.svg`
+const logoUrl = `${import.meta.env.BASE_URL}cassidy-stamp-logo.png`
 
 const projects = [
   {
