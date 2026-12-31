@@ -72,7 +72,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
-        <a class="nav-contact" href="mailto:hello@example.com">Let's talk</a>
+        <a class="nav-contact" href="#contact">Let's chat</a>
       </div>
     </nav>
 
@@ -202,6 +202,28 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         </div>
       </div>
     </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-heading">
+        <p class="section-label">Get in touch</p>
+        <h2>Let's make<br /><em>something good.</em></h2>
+      </div>
+      <form class="contact-form" id="contact-form">
+        <label>
+          <span>Your email</span>
+          <input type="email" name="email" autocomplete="email" placeholder="you@example.com" required />
+        </label>
+        <label>
+          <span>Topic</span>
+          <input type="text" name="topic" placeholder="What would you like to talk about?" required />
+        </label>
+        <label>
+          <span>Message</span>
+          <textarea name="message" rows="5" placeholder="Tell me a little more..." required></textarea>
+        </label>
+        <button type="submit">Send email <span aria-hidden="true">↗</span></button>
+      </form>
+    </section>
   </main>
 
   <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
@@ -249,4 +271,16 @@ document.querySelectorAll<HTMLButtonElement>('.polaroid').forEach((card) => {
 dialog.querySelector<HTMLButtonElement>('.dialog-close')!.addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close()
+})
+
+document.querySelector<HTMLFormElement>('#contact-form')!.addEventListener('submit', (event) => {
+  event.preventDefault()
+  const form = event.currentTarget as HTMLFormElement
+  const formData = new FormData(form)
+  const email = String(formData.get('email') ?? '')
+  const topic = String(formData.get('topic') ?? '')
+  const message = String(formData.get('message') ?? '')
+  const body = `From: ${email}\n\n${message}`
+  const mailto = `mailto:cassidy.n.chu@gmail.com?subject=${encodeURIComponent(topic)}&body=${encodeURIComponent(body)}`
+  window.location.href = mailto
 })
