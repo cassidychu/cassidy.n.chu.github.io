@@ -149,19 +149,87 @@ a { color: inherit; text-decoration: none; }
   border: 1px solid rgba(79,112,73,.35);
   border-radius: 7px;
 }
-.tile-red { color: #b85f55; border-color: #a09b78; }
-.tile-character { font-size: 72px; }
-.tile-dots { font-size: 28px; line-height: 1.08; text-align: center; }
-.tile-bamboo { font-size: 23px; text-align: center; }
-.tile-bamboo i {
-  display: block;
-  width: 38px;
-  height: 58px;
-  margin: 8px auto 0;
-  border-left: 8px solid #5d7a53;
-  border-right: 8px solid #5d7a53;
+.tile-dots-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 18px);
+  gap: 7px;
+  transform: rotate(-1deg);
+}
+.tile-dots-grid i {
+  width: 18px;
+  height: 18px;
+  border: 3px solid #1d6654;
   border-radius: 50%;
-  transform: rotate(2deg);
+  box-shadow: inset 0 0 0 3px #b7c6b1;
+}
+.tile-dots-grid i:nth-child(2),
+.tile-dots-grid i:nth-child(5) { border-color: #b85f55; }
+.tile-dots-grid i:nth-child(3) { grid-column: 3; }
+.tile-dots-grid i:nth-child(4) { grid-column: 1; }
+.tile-dots-grid i:nth-child(5) { grid-column: 2; }
+.tile-dots-grid i:nth-child(6) { grid-column: 3; }
+.tile-dots-grid.four i:nth-child(1),
+.tile-dots-grid.four i:nth-child(4) { grid-column: 1; }
+.tile-dots-grid.four i:nth-child(2),
+.tile-dots-grid.four i:nth-child(3) { grid-column: 3; }
+.tile-dots-grid.six { grid-template-columns: repeat(2, 20px); gap: 8px 15px; }
+.tile-dots-grid.six i { grid-column: auto; }
+.tile-wheel {
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-items: center;
+  border: 5px double #1d6654;
+  border-radius: 50%;
+  color: #b85f55;
+  font-family: Georgia, serif;
+  font-size: 34px;
+  box-shadow: inset 0 0 0 7px #f7efdc, inset 0 0 0 9px #1d6654;
+}
+.tile-bamboo-mark {
+  height: 112px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 8px;
+}
+.tile-bamboo-mark i {
+  width: 12px;
+  height: 82px;
+  border-radius: 50% 50% 8px 8px;
+  background: repeating-linear-gradient(90deg, #1d6654 0 4px, #b7c6b1 4px 7px);
+  box-shadow: inset 2px 0 rgba(255,255,255,.35);
+  transform: rotate(-5deg);
+}
+.tile-bamboo-mark i:nth-child(even) { height: 96px; transform: rotate(5deg); }
+.tile-bamboo-mark i:nth-child(2) { background: repeating-linear-gradient(90deg, #b85f55 0 4px, #efc8bc 4px 7px); }
+.tile-bamboo-mark.tall i { height: 70px; }
+.tile-bamboo-mark.tall i:nth-child(3),
+.tile-bamboo-mark.tall i:nth-child(5) { height: 104px; }
+.tile-wind-mark {
+  color: #1d6654;
+  font-family: Georgia, serif;
+  font-size: 74px;
+  font-weight: 700;
+  text-shadow: 3px 3px 0 #f7efdc, 5px 5px 0 #b85f55;
+}
+.tile-man-mark {
+  display: grid;
+  place-items: center;
+  color: #1d6654;
+  text-align: center;
+  line-height: .82;
+}
+.tile-man-mark b {
+  font-family: Georgia, serif;
+  font-size: 46px;
+  font-weight: 500;
+}
+.tile-man-mark strong {
+  color: #b85f55;
+  font-family: Georgia, serif;
+  font-size: 54px;
+  letter-spacing: -.12em;
 }
 .tile-pile-note {
   position: absolute;
@@ -184,6 +252,7 @@ a { color: inherit; text-decoration: none; }
 .mahjong-hero.is-shuffled .tile-row-front .mahjong-tile:nth-child(1) { transform: translate(-180px,-160px) rotate(-24deg); opacity: 0; }
 .mahjong-hero.is-shuffled .tile-row-front .mahjong-tile:nth-child(2) { transform: translate(0,-220px) rotate(8deg); opacity: 0; }
 .mahjong-hero.is-shuffled .tile-row-front .mahjong-tile:nth-child(3) { transform: translate(180px,-150px) rotate(22deg); opacity: 0; }
+.mahjong-hero.is-shuffled .tile-row-front .mahjong-tile:nth-child(4) { transform: translate(260px,-80px) rotate(28deg); opacity: 0; }
 
 .hero-heading {
   display: grid;
@@ -833,10 +902,14 @@ footer a:hover { color: var(--ink); }
   .tile-row-middle { bottom: 208px; }
   .tile-row-front { bottom: 146px; }
   .mahjong-tile { width: 82px; height: 112px; border-radius: 8px 8px 12px 12px; }
-  .tile-character { font-size: 54px; }
-  .tile-dots { font-size: 21px; }
-  .tile-bamboo { font-size: 17px; }
-  .tile-bamboo i { width: 28px; height: 42px; border-left-width: 6px; border-right-width: 6px; }
+  .tile-wheel { width: 58px; height: 58px; font-size: 24px; }
+  .tile-dots-grid { grid-template-columns: repeat(3, 12px); gap: 5px; }
+  .tile-dots-grid i { width: 12px; height: 12px; border-width: 2px; }
+  .tile-bamboo-mark i { width: 8px; height: 58px; }
+  .tile-bamboo-mark i:nth-child(even) { height: 68px; }
+  .tile-wind-mark { font-size: 50px; }
+  .tile-man-mark b { font-size: 31px; }
+  .tile-man-mark strong { font-size: 38px; }
   .hero-heading { grid-template-columns: 1fr 130px; align-items: start; }
   .hero h1 { font-size: clamp(48px, 15vw, 72px); }
   .pottery-doodle { width: 130px; margin-top: 10px; }
