@@ -76,39 +76,52 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </div>
     </nav>
 
-    <section class="hero" id="top">
-      <p class="eyebrow"><span></span> Available for opportunities</p>
-      <div class="hero-heading">
-        <h1>Hi, I'm <em>Cassidy</em>.<br />I build thoughtful digital experiences.</h1>
-        <div class="pottery-doodle" aria-label="Whimsical pottery and artist doodles">
-          <svg viewBox="0 0 330 280" role="img">
-            <path class="doodle-line" d="M47 236c26-17 47-18 76-7 26 11 54 12 75 1 21-10 41-12 65-2"/>
-            <path class="doodle-line" d="M132 88c-13 23-24 50-18 78 5 25 27 43 55 43 30 0 52-18 57-43 6-28-6-55-19-78"/>
-            <ellipse class="doodle-fill" cx="169" cy="85" rx="38" ry="12"/>
-            <ellipse class="doodle-line" cx="169" cy="85" rx="38" ry="12"/>
-            <path class="doodle-line" d="M114 166c29 15 83 16 112 0M125 190c27 10 62 11 88 1"/>
-            <path class="doodle-line" d="M207 104c15-16 27-26 42-27M243 77l10-5-1 11M125 119c-15-16-26-25-41-27M90 92l-10-5 1 12"/>
-            <path class="doodle-fill" d="M58 177c13-15 31-15 44 0-13 15-31 15-44 0Z"/>
-            <path class="doodle-line" d="M58 177c13-15 31-15 44 0-13 15-31 15-44 0Z"/>
-            <path class="doodle-line" d="M80 161v-16M80 145l-8-6M80 145l8-6"/>
-            <path class="doodle-accent" d="M250 132c16 5 25 17 23 31-2 12-13 20-25 18-14-2-22-13-20-26 2-13 10-20 22-23Z"/>
-            <path class="doodle-line" d="M247 180c-4 20-1 38 8 53M255 180c7 19 8 35 5 48"/>
-            <path class="doodle-line" d="M38 58c9-12 24-11 30 1 7 13-2 27-17 29-15 2-24-10-13-30Z"/>
-            <path class="doodle-line" d="M46 58c5 5 10 5 15 0"/>
-          </svg>
+    <section class="hero leather-hero" id="top" aria-label="Cassidy Chu introduction">
+      <button class="journal-cover" type="button" aria-label="Open Cassidy's portfolio journal">
+        <span class="cover-spine" aria-hidden="true"></span>
+        <span class="cover-border" aria-hidden="true"></span>
+        <span class="cover-mark" aria-hidden="true">
+          <img src="${logoUrl}" alt="" />
+        </span>
+        <span class="cover-name">Cassidy Chu</span>
+        <span class="cover-subtitle">Portfolio / 2026</span>
+        <span class="cover-open">Open my journal <span>→</span></span>
+      </button>
+
+      <div class="hero-content" aria-hidden="true">
+        <p class="eyebrow"><span></span> Available for opportunities</p>
+        <div class="hero-heading">
+          <h1>Hi, I'm <em>Cassidy</em>.<br />I build thoughtful digital experiences.</h1>
+          <div class="pottery-doodle" aria-label="Whimsical pottery and artist doodles">
+            <svg viewBox="0 0 330 280" role="img">
+              <path class="doodle-line" d="M47 236c26-17 47-18 76-7 26 11 54 12 75 1 21-10 41-12 65-2"/>
+              <path class="doodle-line" d="M132 88c-13 23-24 50-18 78 5 25 27 43 55 43 30 0 52-18 57-43 6-28-6-55-19-78"/>
+              <ellipse class="doodle-fill" cx="169" cy="85" rx="38" ry="12"/>
+              <ellipse class="doodle-line" cx="169" cy="85" rx="38" ry="12"/>
+              <path class="doodle-line" d="M114 166c29 15 83 16 112 0M125 190c27 10 62 11 88 1"/>
+              <path class="doodle-line" d="M207 104c15-16 27-26 42-27M243 77l10-5-1 11M125 119c-15-16-26-25-41-27M90 92l-10-5 1 12"/>
+              <path class="doodle-fill" d="M58 177c13-15 31-15 44 0-13 15-31 15-44 0Z"/>
+              <path class="doodle-line" d="M58 177c13-15 31-15 44 0-13 15-31 15-44 0Z"/>
+              <path class="doodle-line" d="M80 161v-16M80 145l-8-6M80 145l8-6"/>
+              <path class="doodle-accent" d="M250 132c16 5 25 17 23 31-2 12-13 20-25 18-14-2-22-13-20-26 2-13 10-20 22-23Z"/>
+              <path class="doodle-line" d="M247 180c-4 20-1 38 8 53M255 180c7 19 8 35 5 48"/>
+              <path class="doodle-line" d="M38 58c9-12 24-11 30 1 7 13-2 27-17 29-15 2-24-10-13-30Z"/>
+              <path class="doodle-line" d="M46 58c5 5 10 5 15 0"/>
+            </svg>
+          </div>
         </div>
-      </div>
-      <div class="profile-links" aria-label="Profile links">
-        <a href="https://github.com/cassidychu" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
-        <a href="https://www.linkedin.com/in/cassidy-chu-500b8a1b5" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
-        <a href="https://cassidychu.github.io/Resume.pdf" target="_blank" rel="noreferrer">Resume <span>↓</span></a>
-      </div>
-      <div class="hero-footer">
-        <p>Software engineer focused on creating useful, accessible, and memorable products.</p>
-        <a class="circle-link" href="#projects" aria-label="View selected work">
-          <span>View work</span>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
-        </a>
+        <div class="profile-links" aria-label="Profile links">
+          <a href="https://github.com/cassidychu" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+          <a href="https://www.linkedin.com/in/cassidy-chu-500b8a1b5" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
+          <a href="https://cassidychu.github.io/Resume.pdf" target="_blank" rel="noreferrer">Resume <span>↓</span></a>
+        </div>
+        <div class="hero-footer">
+          <p>Software engineer focused on creating useful, accessible, and memorable products.</p>
+          <a class="circle-link" href="#projects" aria-label="View selected work">
+            <span>View work</span>
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
+          </a>
+        </div>
       </div>
     </section>
 
@@ -246,6 +259,19 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </div>
   </footer>
 `
+
+const leatherHero = document.querySelector<HTMLElement>('.leather-hero')!
+const journalCover = document.querySelector<HTMLButtonElement>('.journal-cover')!
+const heroContent = document.querySelector<HTMLElement>('.hero-content')!
+
+const openLeatherHero = () => {
+  leatherHero.classList.add('is-open')
+  heroContent.setAttribute('aria-hidden', 'false')
+  journalCover.setAttribute('aria-expanded', 'true')
+}
+
+window.setTimeout(openLeatherHero, 650)
+journalCover.addEventListener('click', openLeatherHero)
 
 const dialog = document.querySelector<HTMLDialogElement>('#project-dialog')!
 const dialogNumber = document.querySelector<HTMLParagraphElement>('#project-dialog-number')!
