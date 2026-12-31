@@ -3,22 +3,52 @@ import './style.css'
 const projects = [
   {
     number: '01',
-    title: 'Project name',
-    description: 'A focused project description goes here. Tell visitors what you built, why it mattered, and the impact.',
+    title: 'Your project',
+    description: 'A short description of what you built, your role, and the difference it made.',
     tags: ['TypeScript', 'React', 'API'],
   },
   {
     number: '02',
-    title: 'Project name',
-    description: 'A focused project description goes here. Tell visitors what you built, why it mattered, and the impact.',
+    title: 'Another project',
+    description: 'A short description of what you built, your role, and the difference it made.',
     tags: ['JavaScript', 'Node.js', 'Database'],
   },
   {
     number: '03',
-    title: 'Project name',
-    description: 'A focused project description goes here. Tell visitors what you built, why it mattered, and the impact.',
+    title: 'Creative project',
+    description: 'A short description of what you built, your role, and the difference it made.',
     tags: ['Design', 'Prototype', 'UX'],
   },
+] as const
+
+const experiences = [
+  {
+    period: 'Present',
+    role: 'Role or internship',
+    place: 'Company or organization',
+    description: 'Add the work you did, tools you used, and the impact of your contributions.',
+  },
+  {
+    period: 'Past',
+    role: 'Previous role',
+    place: 'Company or organization',
+    description: 'Add a memorable accomplishment, project, or responsibility from this experience.',
+  },
+] as const
+
+const skills = [
+  'JavaScript',
+  'TypeScript',
+  'React',
+  'Node.js',
+  'Python',
+  'Java',
+  'HTML & CSS',
+  'Git',
+  'Figma',
+  'Firebase',
+  'UI/UX',
+  'Databases',
 ] as const
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
@@ -26,28 +56,91 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="#top" aria-label="Cassidy Chu, back to top">CC<span>.</span></a>
       <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills</a>
         <a class="nav-contact" href="mailto:hello@example.com">Let's talk</a>
       </div>
     </nav>
 
     <section class="hero" id="top">
       <p class="eyebrow"><span></span> Available for opportunities</p>
-      <h1>Hi, I'm <em>Cassidy</em>.<br />I build thoughtful digital experiences.</h1>
+      <div class="hero-heading">
+        <h1>Hi, I'm <em>Cassidy</em>.<br />I build thoughtful digital experiences.</h1>
+        <div class="pottery-doodle" aria-label="Whimsical pottery and artist doodles">
+          <svg viewBox="0 0 330 280" role="img">
+            <path class="doodle-line" d="M47 236c26-17 47-18 76-7 26 11 54 12 75 1 21-10 41-12 65-2"/>
+            <path class="doodle-line" d="M132 88c-13 23-24 50-18 78 5 25 27 43 55 43 30 0 52-18 57-43 6-28-6-55-19-78"/>
+            <ellipse class="doodle-fill" cx="169" cy="85" rx="38" ry="12"/>
+            <ellipse class="doodle-line" cx="169" cy="85" rx="38" ry="12"/>
+            <path class="doodle-line" d="M114 166c29 15 83 16 112 0M125 190c27 10 62 11 88 1"/>
+            <path class="doodle-line" d="M207 104c15-16 27-26 42-27M243 77l10-5-1 11M125 119c-15-16-26-25-41-27M90 92l-10-5 1 12"/>
+            <path class="doodle-fill" d="M58 177c13-15 31-15 44 0-13 15-31 15-44 0Z"/>
+            <path class="doodle-line" d="M58 177c13-15 31-15 44 0-13 15-31 15-44 0Z"/>
+            <path class="doodle-line" d="M80 161v-16M80 145l-8-6M80 145l8-6"/>
+            <path class="doodle-accent" d="M250 132c16 5 25 17 23 31-2 12-13 20-25 18-14-2-22-13-20-26 2-13 10-20 22-23Z"/>
+            <path class="doodle-line" d="M247 180c-4 20-1 38 8 53M255 180c7 19 8 35 5 48"/>
+            <path class="doodle-line" d="M38 58c9-12 24-11 30 1 7 13-2 27-17 29-15 2-24-10-13-30Z"/>
+            <path class="doodle-line" d="M46 58c5 5 10 5 15 0"/>
+          </svg>
+        </div>
+      </div>
+      <div class="profile-links" aria-label="Profile links">
+        <a href="https://github.com/cassidychu" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
+        <a href="https://www.linkedin.com/in/cassidy-chu-500b8a1b5" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
+        <a href="https://cassidychu.github.io/Resume.pdf" target="_blank" rel="noreferrer">Resume <span>↓</span></a>
+      </div>
       <div class="hero-footer">
         <p>Software engineer focused on creating useful, accessible, and memorable products.</p>
-        <a class="circle-link" href="#work" aria-label="View selected work">
+        <a class="circle-link" href="#projects" aria-label="View selected work">
           <span>View work</span>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M6 13l6 6 6-6"/></svg>
         </a>
       </div>
     </section>
 
-    <section class="work" id="work">
+    <section class="experience section-block" id="experience">
+      <header class="block-header">
+        <p class="section-label">Experience</p>
+        <p class="section-number">01 / 04</p>
+      </header>
+      <div class="timeline">
+        ${experiences.map((item) => `
+          <article class="timeline-item">
+            <p class="timeline-period">${item.period}</p>
+            <div>
+              <h2>${item.role}</h2>
+              <p class="timeline-place">${item.place}</p>
+              <p>${item.description}</p>
+            </div>
+          </article>
+        `).join('')}
+      </div>
+    </section>
+
+    <section class="education section-block" id="education">
+      <header class="block-header">
+        <p class="section-label">Education</p>
+        <p class="section-number">02 / 04</p>
+      </header>
+      <article class="education-card">
+        <div class="education-mark" aria-hidden="true">
+          <span>✦</span>
+          <svg viewBox="0 0 120 120"><path d="M60 11l42 21-42 21-42-21 42-21Zm-42 21v41l42 20 42-20V32M18 73l42 20 42-20"/></svg>
+        </div>
+        <div>
+          <p class="timeline-period">Degree details</p>
+          <h2>San Jose State University</h2>
+          <p class="timeline-place">Degree, Major, or Certificate</p>
+          <p>Add your graduation date and a few details that shaped your experience.</p>
+        </div>
+      </article>
+    </section>
+
+    <section class="work" id="projects">
       <header class="section-header">
-        <p>Selected work</p>
-        <p>2024 — 2026</p>
+        <p>Projects</p>
+        <p>03 / 04</p>
       </header>
       <div class="project-list">
         ${projects.map((project) => `
@@ -66,12 +159,16 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </div>
     </section>
 
-    <section class="about" id="about">
-      <p class="section-label">About me</p>
-      <div class="about-copy">
-        <h2>Curious by nature.<br />Intentional by design.</h2>
-        <p>I’m a software engineer who enjoys solving real problems through clean code and considerate design. This is a starting point — your story, skills, and experience can be added here.</p>
-        <a href="mailto:hello@example.com">Say hello <span>↗</span></a>
+    <section class="skills section-block" id="skills">
+      <header class="block-header">
+        <p class="section-label">Skills</p>
+        <p class="section-number">04 / 04</p>
+      </header>
+      <div class="skills-layout">
+        <h2>Tools &amp;<br /><em>curiosities.</em></h2>
+        <div class="skill-cloud">
+          ${skills.map((skill, index) => `<span class="skill-${index % 4}">${skill}</span>`).join('')}
+        </div>
       </div>
     </section>
   </main>
