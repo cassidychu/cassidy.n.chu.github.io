@@ -76,19 +76,25 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </div>
     </nav>
 
-    <section class="hero leather-hero" id="top" aria-label="Cassidy Chu introduction">
-      <button class="journal-cover" type="button" aria-label="Open Cassidy's portfolio journal">
-        <span class="cover-spine" aria-hidden="true"></span>
-        <span class="cover-elastic" aria-hidden="true"></span>
-        <span class="cover-bookmark cover-bookmark-one" aria-hidden="true"></span>
-        <span class="cover-bookmark cover-bookmark-two" aria-hidden="true"></span>
-        <span class="cover-border" aria-hidden="true"></span>
-        <span class="cover-mark" aria-hidden="true">
-          <img src="${logoUrl}" alt="" />
+    <section class="hero mahjong-hero" id="top" aria-label="Cassidy Chu introduction">
+      <button class="tile-pile" type="button" aria-label="Shuffle the mahjong tiles to reveal Cassidy's introduction">
+        <span class="pile-shadow" aria-hidden="true"></span>
+        <span class="tile-row tile-row-back" aria-hidden="true">
+          <span class="mahjong-tile"><span class="tile-dots">● ●<br />●</span></span>
+          <span class="mahjong-tile tile-red"><span class="tile-character">中</span></span>
+          <span class="mahjong-tile"><span class="tile-bamboo">竹<br /><i></i></span></span>
         </span>
-        <span class="cover-name">Cassidy Chu</span>
-        <span class="cover-subtitle">Portfolio / 2026</span>
-        <span class="cover-open">Open my journal <span>→</span></span>
+        <span class="tile-row tile-row-middle" aria-hidden="true">
+          <span class="mahjong-tile tile-red"><span class="tile-character">發</span></span>
+          <span class="mahjong-tile"><span class="tile-dots">●<br />● ●</span></span>
+          <span class="mahjong-tile"><span class="tile-bamboo">竹<br /><i></i></span></span>
+        </span>
+        <span class="tile-row tile-row-front" aria-hidden="true">
+          <span class="mahjong-tile"><span class="tile-bamboo">竹<br /><i></i></span></span>
+          <span class="mahjong-tile tile-red"><span class="tile-character">中</span></span>
+          <span class="mahjong-tile"><span class="tile-dots">● ●<br />● ●</span></span>
+        </span>
+        <span class="tile-pile-note">Shuffle the tiles <span>↘</span></span>
       </button>
 
       <div class="hero-content" aria-hidden="true">
@@ -263,18 +269,19 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   </footer>
 `
 
-const leatherHero = document.querySelector<HTMLElement>('.leather-hero')!
-const journalCover = document.querySelector<HTMLButtonElement>('.journal-cover')!
+const mahjongHero = document.querySelector<HTMLElement>('.mahjong-hero')!
+const tilePile = document.querySelector<HTMLButtonElement>('.tile-pile')!
 const heroContent = document.querySelector<HTMLElement>('.hero-content')!
 
-const openLeatherHero = () => {
-  leatherHero.classList.add('is-open')
+const revealMahjongHero = () => {
+  mahjongHero.classList.add('is-shuffled')
   heroContent.setAttribute('aria-hidden', 'false')
-  journalCover.setAttribute('aria-expanded', 'true')
+  tilePile.setAttribute('aria-expanded', 'true')
+  window.setTimeout(() => tilePile.setAttribute('aria-hidden', 'true'), 950)
 }
 
-journalCover.setAttribute('aria-expanded', 'false')
-journalCover.addEventListener('click', openLeatherHero)
+tilePile.setAttribute('aria-expanded', 'false')
+tilePile.addEventListener('click', revealMahjongHero)
 
 const dialog = document.querySelector<HTMLDialogElement>('#project-dialog')!
 const dialogNumber = document.querySelector<HTMLParagraphElement>('#project-dialog-number')!
