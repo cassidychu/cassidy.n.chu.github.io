@@ -138,8 +138,14 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </header>
       <article class="education-card">
         <div class="education-mark" aria-hidden="true">
-          <span>✦</span>
-          <svg viewBox="0 0 120 120"><path d="M60 11l42 21-42 21-42-21 42-21Zm-42 21v41l42 20 42-20V32M18 73l42 20 42-20"/></svg>
+          <svg viewBox="0 0 180 150" role="img" aria-label="Graduation cap outline">
+            <path d="M14 58 90 20l76 38-76 38Z"/>
+            <path d="M42 72v36c28 23 68 23 96 0V72"/>
+            <path d="M164 59v43"/>
+            <path d="M164 102c0 12-10 19-18 19"/>
+            <circle cx="164" cy="123" r="5"/>
+            <path d="M90 20v76"/>
+          </svg>
         </div>
         <div>
           <p class="timeline-period">Degree details</p>

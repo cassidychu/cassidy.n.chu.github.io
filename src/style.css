@@ -426,17 +426,12 @@ a { color: inherit; text-decoration: none; }
   transform: rotate(-4deg);
 }
 .education-mark svg {
-  width: 100px;
+  width: 126px;
   fill: none;
   stroke: var(--ink);
-  stroke-width: 2;
-}
-.education-mark span {
-  position: absolute;
-  right: 18px;
-  top: 8px;
-  font-size: 28px;
-  color: #ef9f9f;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 .skills-layout {
