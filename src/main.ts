@@ -9,6 +9,7 @@ const projects = [
     description: 'A short description of what you built, your role, and the difference it made.',
     tags: ['TypeScript', 'React', 'API'],
     details: 'Add the problem, your approach, the result, and what you learned from this project.',
+    github: 'https://github.com/cassidychu',
     accent: 'blue',
   },
   {
@@ -17,6 +18,7 @@ const projects = [
     description: 'A short description of what you built, your role, and the difference it made.',
     tags: ['JavaScript', 'Node.js', 'Database'],
     details: 'Add the problem, your approach, the result, and what you learned from this project.',
+    github: 'https://github.com/cassidychu',
     accent: 'pink',
   },
   {
@@ -25,6 +27,7 @@ const projects = [
     description: 'A short description of what you built, your role, and the difference it made.',
     tags: ['Design', 'Prototype', 'UX'],
     details: 'Add the problem, your approach, the result, and what you learned from this project.',
+    github: 'https://github.com/cassidychu',
     accent: 'lime',
   },
 ] as const
@@ -202,6 +205,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <p id="project-dialog-description"></p>
     <p id="project-dialog-details"></p>
     <div class="dialog-pills" id="project-dialog-pills"></div>
+    <a class="dialog-github" id="project-dialog-github" href="https://github.com/cassidychu" target="_blank" rel="noreferrer">
+      View on GitHub <span aria-hidden="true">↗</span>
+    </a>
   </dialog>
 
   <footer>
@@ -219,6 +225,7 @@ const dialogTitle = document.querySelector<HTMLHeadingElement>('#project-dialog-
 const dialogDescription = document.querySelector<HTMLParagraphElement>('#project-dialog-description')!
 const dialogDetails = document.querySelector<HTMLParagraphElement>('#project-dialog-details')!
 const dialogPills = document.querySelector<HTMLDivElement>('#project-dialog-pills')!
+const dialogGithub = document.querySelector<HTMLAnchorElement>('#project-dialog-github')!
 
 document.querySelectorAll<HTMLButtonElement>('.polaroid').forEach((card) => {
   card.addEventListener('click', () => {
@@ -228,6 +235,7 @@ document.querySelectorAll<HTMLButtonElement>('.polaroid').forEach((card) => {
     dialogDescription.textContent = project.description
     dialogDetails.textContent = project.details
     dialogPills.innerHTML = project.tags.map((tag) => `<span>${tag}</span>`).join('')
+    dialogGithub.href = project.github
     dialog.showModal()
   })
 })
