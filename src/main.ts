@@ -78,25 +78,31 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </nav>
 
     <section class="hero mahjong-hero" id="top" aria-label="Cassidy Chu introduction">
-      <button class="tile-pile" type="button" aria-label="Shuffle the mahjong tiles to reveal Cassidy's introduction">
+      <button class="tile-pile" type="button" style="--table-photo: url('${import.meta.env.BASE_URL}mahjong-table.png')" aria-label="Shuffle the mahjong tiles to reveal Cassidy's introduction">
         <span class="pile-shadow" aria-hidden="true"></span>
         <span class="tile-row tile-row-back" aria-hidden="true">
           <span class="mahjong-tile tile-dragons"><span class="tile-wheel">龜</span></span>
           <span class="mahjong-tile tile-dots"><span class="tile-dots-grid"><i></i><i></i><i></i><i></i><i></i></span></span>
           <span class="mahjong-tile tile-dots"><span class="tile-dots-grid four"><i></i><i></i><i></i><i></i></span></span>
           <span class="mahjong-tile tile-dots"><span class="tile-dots-grid six"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+          <span class="mahjong-tile tile-dragons"><span class="tile-wheel">春</span></span>
+          <span class="mahjong-tile tile-wind"><span class="tile-wind-mark">西</span></span>
         </span>
         <span class="tile-row tile-row-middle" aria-hidden="true">
           <span class="mahjong-tile tile-bamboo"><span class="tile-bamboo-mark"><i></i><i></i><i></i><i></i></span></span>
           <span class="mahjong-tile tile-bamboo"><span class="tile-bamboo-mark tall"><i></i><i></i><i></i><i></i><i></i></span></span>
           <span class="mahjong-tile tile-wind"><span class="tile-wind-mark">東</span></span>
           <span class="mahjong-tile tile-wind"><span class="tile-wind-mark">南</span></span>
+          <span class="mahjong-tile tile-dots"><span class="tile-dots-grid six"><i></i><i></i><i></i><i></i><i></i><i></i></span></span>
+          <span class="mahjong-tile tile-dragons"><span class="tile-wheel">秋</span></span>
         </span>
         <span class="tile-row tile-row-front" aria-hidden="true">
           <span class="mahjong-tile tile-man"><span class="tile-man-mark"><b>一</b><strong>萬</strong></span></span>
           <span class="mahjong-tile tile-man"><span class="tile-man-mark"><b>二</b><strong>萬</strong></span></span>
           <span class="mahjong-tile tile-man"><span class="tile-man-mark"><b>三</b><strong>萬</strong></span></span>
           <span class="mahjong-tile tile-man"><span class="tile-man-mark"><b>四</b><strong>萬</strong></span></span>
+          <span class="mahjong-tile tile-man"><span class="tile-man-mark"><b>五</b><strong>萬</strong></span></span>
+          <span class="mahjong-tile tile-man"><span class="tile-man-mark"><b>六</b><strong>萬</strong></span></span>
         </span>
         <span class="tile-pile-note">Shuffle the tiles <span>↘</span></span>
       </button>
