@@ -1,5 +1,7 @@
 import './style.css'
 
+const logoUrl = `${import.meta.env.BASE_URL}cassidy-stamp-logo.png`
+
 const projects = [
   {
     number: '01',
@@ -54,7 +56,9 @@ const skills = [
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <main>
     <nav class="nav" aria-label="Primary navigation">
-      <a class="brand" href="#top" aria-label="Cassidy Chu, back to top">CC<span>.</span></a>
+      <a class="brand" href="#top" aria-label="Cassidy Chu, back to top">
+        <img src="${logoUrl}" alt="" />
+      </a>
       <div class="nav-links">
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
