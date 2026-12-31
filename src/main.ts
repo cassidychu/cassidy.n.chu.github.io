@@ -78,7 +78,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </nav>
 
     <section class="hero mahjong-hero" id="top" aria-label="Cassidy Chu introduction">
-      <button class="tile-pile" type="button" style="--table-photo: url('${import.meta.env.BASE_URL}mahjong-table.png')" aria-label="Shuffle the mahjong tiles to reveal Cassidy's introduction">
+      <button class="tile-pile" type="button" aria-label="Shuffle the mahjong tiles to reveal Cassidy's introduction">
         <span class="pile-shadow" aria-hidden="true"></span>
         <span class="tile-row tile-row-back" aria-hidden="true">
           <span class="mahjong-tile tile-dragons"><span class="tile-wheel">龜</span></span>

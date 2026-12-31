@@ -69,7 +69,9 @@ a { color: inherit; text-decoration: none; }
   margin: 0 auto;
   position: relative;
   min-height: 680px;
-  padding: 82px 46px 54px;
+  padding: 58px 64px 42px;
+  align-items: center;
+  text-align: center;
   display: flex;
   flex-direction: column;
   opacity: 0;
@@ -95,7 +97,7 @@ a { color: inherit; text-decoration: none; }
   inset: 18px;
   border: 2px solid rgba(243,236,216,.45);
   background:
-    radial-gradient(circle at 20% 30%, rgba(255,255,255,.05) 0 1px, transparent 2px),
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.06) 0 1px, transparent 2px),
     linear-gradient(135deg, #2e866e, #237561);
   background-size: 18px 18px, auto;
 }
@@ -108,6 +110,23 @@ a { color: inherit; text-decoration: none; }
   color: var(--paper);
 }
 .mahjong-hero.is-shuffled .hero-content [aria-hidden="true"] { opacity: 1; }
+.mahjong-hero.is-shuffled .hero-heading,
+.mahjong-hero.is-shuffled .hero-footer,
+.mahjong-hero.is-shuffled .profile-links {
+  width: 100%;
+}
+.mahjong-hero.is-shuffled .hero-heading {
+  grid-template-columns: minmax(0, 1fr) 210px;
+  text-align: left;
+}
+.mahjong-hero.is-shuffled .hero-footer {
+  justify-content: center;
+  gap: 24px;
+  text-align: left;
+}
+.mahjong-hero.is-shuffled .profile-links {
+  justify-content: center;
+}
 .mahjong-hero.is-shuffled .hero-content h1 em,
 .mahjong-hero.is-shuffled .hero-footer > p,
 .mahjong-hero.is-shuffled .eyebrow { color: var(--paper); }
@@ -128,9 +147,10 @@ a { color: inherit; text-decoration: none; }
   border: 18px solid #c39a62;
   border-radius: 8px;
   background-color: #287c65;
-  background-image: var(--table-photo);
-  background-position: center;
-  background-size: cover;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,255,255,.06) 0 1px, transparent 2px),
+    linear-gradient(135deg, #2e866e, #237561);
+  background-size: 18px 18px, auto;
   color: var(--ink);
   cursor: pointer;
   overflow: hidden;
