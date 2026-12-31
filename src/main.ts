@@ -8,18 +8,24 @@ const projects = [
     title: 'Your project',
     description: 'A short description of what you built, your role, and the difference it made.',
     tags: ['TypeScript', 'React', 'API'],
+    details: 'Add the problem, your approach, the result, and what you learned from this project.',
+    accent: 'blue',
   },
   {
     number: '02',
     title: 'Another project',
     description: 'A short description of what you built, your role, and the difference it made.',
     tags: ['JavaScript', 'Node.js', 'Database'],
+    details: 'Add the problem, your approach, the result, and what you learned from this project.',
+    accent: 'pink',
   },
   {
     number: '03',
     title: 'Creative project',
     description: 'A short description of what you built, your role, and the difference it made.',
     tags: ['Design', 'Prototype', 'UX'],
+    details: 'Add the problem, your approach, the result, and what you learned from this project.',
+    accent: 'lime',
   },
 ] as const
 
@@ -146,19 +152,31 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <p>Projects</p>
         <p>03 / 04</p>
       </header>
-      <div class="project-list">
-        ${projects.map((project) => `
-          <article class="project">
-            <div class="project-number">${project.number}</div>
-            <div class="project-content">
-              <h2>${project.title}</h2>
-              <p>${project.description}</p>
-              <ul aria-label="Technologies">
-                ${project.tags.map((tag) => `<li>${tag}</li>`).join('')}
-              </ul>
-            </div>
-            <div class="project-arrow" aria-hidden="true">↗</div>
-          </article>
+      <div class="project-grid">
+        ${projects.map((project, index) => `
+          <button class="polaroid polaroid-${project.accent}" type="button" data-project="${index}" aria-label="Learn more about ${project.title}">
+            <span class="polaroid-photo" aria-hidden="true">
+              <span class="photo-number">${project.number}</span>
+              <span class="photo-art">
+                <span class="art-sun"></span>
+                <span class="art-hill art-hill-one"></span>
+                <span class="art-hill art-hill-two"></span>
+                <span class="art-spark art-spark-one">✦</span>
+                <span class="art-spark art-spark-two">✦</span>
+              </span>
+              <span class="photo-arrow">↗</span>
+            </span>
+            <span class="polaroid-caption">
+              <span class="project-title-row">
+                <span class="project-title">${project.title}</span>
+                <span class="project-count">${project.number}</span>
+              </span>
+              <span class="polaroid-description">${project.description}</span>
+              <span class="project-pills" aria-label="Languages and tools">
+                ${project.tags.map((tag) => `<span>${tag}</span>`).join('')}
+              </span>
+            </span>
+          </button>
         `).join('')}
       </div>
     </section>
@@ -177,6 +195,15 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </section>
   </main>
 
+  <dialog class="project-dialog" id="project-dialog" aria-labelledby="project-dialog-title">
+    <button class="dialog-close" type="button" aria-label="Close project details">×</button>
+    <p class="dialog-number" id="project-dialog-number"></p>
+    <h2 id="project-dialog-title"></h2>
+    <p id="project-dialog-description"></p>
+    <p id="project-dialog-details"></p>
+    <div class="dialog-pills" id="project-dialog-pills"></div>
+  </dialog>
+
   <footer>
     <p>© ${new Date().getFullYear()} Cassidy Chu</p>
     <div>
@@ -185,3 +212,27 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     </div>
   </footer>
 `
+
+const dialog = document.querySelector<HTMLDialogElement>('#project-dialog')!
+const dialogNumber = document.querySelector<HTMLParagraphElement>('#project-dialog-number')!
+const dialogTitle = document.querySelector<HTMLHeadingElement>('#project-dialog-title')!
+const dialogDescription = document.querySelector<HTMLParagraphElement>('#project-dialog-description')!
+const dialogDetails = document.querySelector<HTMLParagraphElement>('#project-dialog-details')!
+const dialogPills = document.querySelector<HTMLDivElement>('#project-dialog-pills')!
+
+document.querySelectorAll<HTMLButtonElement>('.polaroid').forEach((card) => {
+  card.addEventListener('click', () => {
+    const project = projects[Number(card.dataset.project)]
+    dialogNumber.textContent = `Project ${project.number}`
+    dialogTitle.textContent = project.title
+    dialogDescription.textContent = project.description
+    dialogDetails.textContent = project.details
+    dialogPills.innerHTML = project.tags.map((tag) => `<span>${tag}</span>`).join('')
+    dialog.showModal()
+  })
+})
+
+dialog.querySelector<HTMLButtonElement>('.dialog-close')!.addEventListener('click', () => dialog.close())
+dialog.addEventListener('click', (event) => {
+  if (event.target === dialog) dialog.close()
+})
