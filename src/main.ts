@@ -69,6 +69,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <img src="${logoUrl}" alt="" />
       </a>
       <div class="nav-links">
+        <a href="#about">About</a>
         <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
@@ -134,10 +135,48 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
       </div>
     </section>
 
+    <section class="about-notes section-block" id="about">
+      <header class="block-header">
+        <p class="section-label">About me</p>
+        <p class="section-number">01 / 05</p>
+      </header>
+      <div class="sticky-grid" aria-label="Facts about Cassidy">
+        <article class="sticky-note sticky-sage sticky-large">
+          <span class="sticky-tape" aria-hidden="true"></span>
+          <p class="sticky-label">Off-screen</p>
+          <h2>I make pottery<br />for fun.</h2>
+          <p>Clay, messy hands, and a little happy experimentation.</p>
+        </article>
+        <article class="sticky-note sticky-yellow">
+          <span class="sticky-pin" aria-hidden="true"></span>
+          <p class="sticky-label">Outside the screen</p>
+          <h2>Camp.<br />Hike.<br />Snowboard.</h2>
+          <p>Big Sur, Yosemite, and a growing list of national parks.</p>
+        </article>
+        <article class="sticky-note sticky-blue">
+          <span class="sticky-tape" aria-hidden="true"></span>
+          <p class="sticky-label">Creative mode</p>
+          <h2>I like making<br />things by hand.</h2>
+          <p>Painting, baking, and finding playful ways to be creative.</p>
+        </article>
+        <article class="sticky-note sticky-coral sticky-large">
+          <span class="sticky-pin" aria-hidden="true"></span>
+          <p class="sticky-label">Little joys</p>
+          <h2>Fishing, games<br />&amp; neighborhood walks.</h2>
+          <p>Usually with a trash picker in hand and a new story to tell.</p>
+        </article>
+        <article class="sticky-note sticky-mist">
+          <span class="sticky-tape" aria-hidden="true"></span>
+          <p class="sticky-label">How I work</p>
+          <h2>Curious,<br />thoughtful,<br />team-minded.</h2>
+        </article>
+      </div>
+    </section>
+
     <section class="experience section-block" id="experience">
       <header class="block-header">
         <p class="section-label">Experience</p>
-        <p class="section-number">01 / 04</p>
+        <p class="section-number">02 / 05</p>
       </header>
       <div class="timeline">
         ${experiences.map((item) => `
@@ -156,7 +195,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <section class="education section-block" id="education">
       <header class="block-header">
         <p class="section-label">Education</p>
-        <p class="section-number">02 / 04</p>
+        <p class="section-number">03 / 05</p>
       </header>
       <article class="education-card">
         <div class="education-mark" aria-hidden="true">
@@ -181,7 +220,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <section class="work" id="projects">
       <header class="section-header">
         <p>Projects</p>
-        <p>03 / 04</p>
+        <p>04 / 05</p>
       </header>
       <div class="project-grid">
         ${projects.map((project, index) => `
@@ -215,7 +254,7 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <section class="skills section-block" id="skills">
       <header class="block-header">
         <p class="section-label">Skills</p>
-        <p class="section-number">04 / 04</p>
+        <p class="section-number">05 / 05</p>
       </header>
       <div class="skills-layout">
         <h2>Tools &amp;<br /><em>curiosities.</em></h2>
