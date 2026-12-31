@@ -78,9 +78,11 @@ a { color: inherit; text-decoration: none; }
 .journal-cover {
   position: absolute;
   z-index: 5;
-  inset: 0;
-  width: 100%;
+  top: 0;
+  left: 50%;
+  width: min(900px, 100%);
   height: 680px;
+  transform: translateX(-50%);
   border: 0;
   border-radius: 8px 18px 18px 8px;
   overflow: hidden;
@@ -107,6 +109,31 @@ a { color: inherit; text-decoration: none; }
   border-radius: 4px 12px 12px 4px;
   box-shadow: inset 0 0 0 5px rgba(95,66,51,.24), 0 0 0 1px rgba(63,43,32,.35);
 }
+.cover-elastic {
+  position: absolute;
+  right: 28px;
+  top: -10px;
+  bottom: -10px;
+  width: 22px;
+  border-radius: 0 12px 12px 0;
+  background:
+    linear-gradient(90deg, rgba(49,37,30,.55), transparent 35%, rgba(255,255,255,.12) 55%, rgba(49,37,30,.38)),
+    #4d3c32;
+  box-shadow: 4px 0 10px rgba(49,37,30,.18);
+  transform: rotate(-1deg);
+}
+.cover-bookmark {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  bottom: -38px;
+  width: 14px;
+  height: 70px;
+  border-radius: 0 0 7px 7px;
+  box-shadow: 2px 3px 5px rgba(49,37,30,.18);
+}
+.cover-bookmark-one { left: 320px; background: #ef9f9f; }
+.cover-bookmark-two { left: 344px; height: 58px; background: #d4ff54; }
 .cover-spine {
   position: absolute;
   left: 18px;
@@ -166,7 +193,7 @@ a { color: inherit; text-decoration: none; }
   letter-spacing: .12em;
 }
 .leather-hero.is-open .journal-cover {
-  transform: rotateY(-106deg);
+  transform: translateX(-50%) rotateY(-106deg);
   box-shadow: -28px 24px 50px rgba(95,66,51,.16);
   opacity: 0;
   pointer-events: none;

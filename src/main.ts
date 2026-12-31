@@ -79,6 +79,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
     <section class="hero leather-hero" id="top" aria-label="Cassidy Chu introduction">
       <button class="journal-cover" type="button" aria-label="Open Cassidy's portfolio journal">
         <span class="cover-spine" aria-hidden="true"></span>
+        <span class="cover-elastic" aria-hidden="true"></span>
+        <span class="cover-bookmark cover-bookmark-one" aria-hidden="true"></span>
+        <span class="cover-bookmark cover-bookmark-two" aria-hidden="true"></span>
         <span class="cover-border" aria-hidden="true"></span>
         <span class="cover-mark" aria-hidden="true">
           <img src="${logoUrl}" alt="" />
@@ -270,7 +273,7 @@ const openLeatherHero = () => {
   journalCover.setAttribute('aria-expanded', 'true')
 }
 
-window.setTimeout(openLeatherHero, 650)
+journalCover.setAttribute('aria-expanded', 'false')
 journalCover.addEventListener('click', openLeatherHero)
 
 const dialog = document.querySelector<HTMLDialogElement>('#project-dialog')!
