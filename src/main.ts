@@ -239,36 +239,30 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <p class="section-label">About me</p>
         <p class="section-number">A few more things</p>
       </header>
-      <div class="sticky-grid" aria-label="Facts about Cassidy">
-        <article class="sticky-note sticky-sage sticky-large">
-          <span class="sticky-tape" aria-hidden="true"></span>
-          <p class="sticky-label">Off-screen</p>
-          <h2>I make pottery<br />for fun.</h2>
-          <p>Clay, messy hands, and a little happy experimentation.</p>
-        </article>
-        <article class="sticky-note sticky-yellow">
-          <span class="sticky-pin" aria-hidden="true"></span>
-          <p class="sticky-label">Outside the screen</p>
-          <h2>Camp.<br />Hike.<br />Snowboard.</h2>
-          <p>Big Sur, Yosemite, and a growing list of national parks.</p>
-        </article>
-        <article class="sticky-note sticky-blue">
-          <span class="sticky-tape" aria-hidden="true"></span>
-          <p class="sticky-label">Creative mode</p>
-          <h2>I like making<br />things by hand.</h2>
-          <p>Painting, baking, and finding playful ways to be creative.</p>
-        </article>
-        <article class="sticky-note sticky-coral sticky-large">
-          <span class="sticky-pin" aria-hidden="true"></span>
-          <p class="sticky-label">Little joys</p>
-          <h2>Fishing, games<br />&amp; neighborhood walks.</h2>
-          <p>Usually with a trash picker in hand and a new story to tell.</p>
-        </article>
-        <article class="sticky-note sticky-mist">
-          <span class="sticky-tape" aria-hidden="true"></span>
-          <p class="sticky-label">How I work</p>
-          <h2>Curious,<br />thoughtful,<br />team-minded.</h2>
-        </article>
+      <div class="pottery-studio" aria-label="Interactive pottery wheel and shelf">
+        <div class="studio-wheel" aria-label="Pottery wheel">
+          <span class="wheel-kneading" aria-hidden="true"></span>
+          <span class="wheel-clay" aria-hidden="true"></span>
+          <span class="wheel-piece wheel-piece-vase" aria-hidden="true">
+            <span class="piece-neck"></span>
+            <span class="piece-body"></span>
+          </span>
+        </div>
+        <button class="make-pottery" type="button">
+          Create a new piece <span aria-hidden="true">↻</span>
+        </button>
+        <div class="pottery-progress" aria-live="polite">
+          <span id="pottery-count">0</span> / 5 pieces made
+        </div>
+        <div class="pottery-shelf" aria-label="Finished pottery and fun facts">
+          <div class="shelf-board" aria-hidden="true"></div>
+          <div class="shelf-piece" data-piece="0" aria-hidden="true"></div>
+          <div class="shelf-piece" data-piece="1" aria-hidden="true"></div>
+          <div class="shelf-piece" data-piece="2" aria-hidden="true"></div>
+          <div class="shelf-piece" data-piece="3" aria-hidden="true"></div>
+          <div class="shelf-piece" data-piece="4" aria-hidden="true"></div>
+        </div>
+        <p class="pottery-fact" id="pottery-fact">Five little pieces. Five things about Cassidy.</p>
       </div>
     </section>
 
@@ -354,6 +348,46 @@ document.querySelectorAll<HTMLButtonElement>('.polaroid').forEach((card) => {
 dialog.querySelector<HTMLButtonElement>('.dialog-close')!.addEventListener('click', () => dialog.close())
 dialog.addEventListener('click', (event) => {
   if (event.target === dialog) dialog.close()
+})
+
+const potteryPieces = [
+  { name: 'vase', fact: 'I make pottery for fun. Clay, messy hands, and a little happy experimentation.' },
+  { name: 'mug', fact: 'I love the outdoors — camping, hiking, snowboarding, and long weekend escapes.' },
+  { name: 'bowl', fact: 'I enjoy making things by hand: painting, baking, and playful creative projects.' },
+  { name: 'plate', fact: 'Fishing, games, and neighborhood walks are a few of my favorite little joys.' },
+  { name: 'vase', fact: 'I approach life and work as a curious, thoughtful, and team-minded person.' },
+] as const
+
+let potteryIndex = 0
+const potteryStudio = document.querySelector<HTMLElement>('.pottery-studio')!
+const potteryButton = document.querySelector<HTMLButtonElement>('.make-pottery')!
+const potteryCount = document.querySelector<HTMLSpanElement>('#pottery-count')!
+const potteryFact = document.querySelector<HTMLParagraphElement>('#pottery-fact')!
+const shelfPieces = document.querySelectorAll<HTMLElement>('.shelf-piece')
+
+potteryButton.addEventListener('click', () => {
+  if (potteryIndex >= potteryPieces.length) return
+
+  potteryStudio.classList.remove('is-making')
+  void potteryStudio.offsetWidth
+  potteryStudio.classList.add('is-making')
+  potteryStudio.dataset.piece = potteryPieces[potteryIndex].name
+
+  window.setTimeout(() => {
+    const shelfPiece = shelfPieces[potteryIndex]
+    shelfPiece.className = `shelf-piece is-made piece-${potteryPieces[potteryIndex].name}`
+    shelfPiece.setAttribute('aria-hidden', 'false')
+    potteryCount.textContent = String(potteryIndex + 1)
+    potteryFact.textContent = potteryPieces[potteryIndex].fact
+    potteryStudio.classList.remove('is-making')
+
+    if (potteryIndex === potteryPieces.length - 1) {
+      potteryButton.disabled = true
+      potteryButton.innerHTML = 'Shelf complete <span aria-hidden="true">✓</span>'
+    }
+
+    potteryIndex += 1
+  }, 1050)
 })
 
 document.querySelector<HTMLFormElement>('#contact-form')!.addEventListener('submit', (event) => {
