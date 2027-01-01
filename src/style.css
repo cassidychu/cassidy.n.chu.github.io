@@ -872,8 +872,8 @@ a { color: inherit; text-decoration: none; }
 }
 .shelf-piece {
   position: relative;
-  width: 72px;
-  height: 150px;
+  width: 96px;
+  height: 210px;
   justify-self: center;
   opacity: 0;
   transform: translateY(-90px) scale(.2);
@@ -884,7 +884,7 @@ a { color: inherit; text-decoration: none; }
   transform: translateY(0) scale(1);
 }
 .shelf-piece svg {
-  width: 72px;
+  width: 96px;
   height: 150px;
   display: block;
   filter: drop-shadow(0 10px 7px rgba(76,62,46,.12));
@@ -992,6 +992,55 @@ a { color: inherit; text-decoration: none; }
   text-align: center;
   font-size: 12px;
   line-height: 1.35;
+}
+.shelf-fact-toggle {
+  position: absolute;
+  left: 50%;
+  bottom: -24px;
+  width: 92px;
+  min-height: 30px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 6px 8px;
+  background: rgba(255,253,247,.92);
+  color: var(--ink);
+  font: inherit;
+  font-size: 9px;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  cursor: pointer;
+  z-index: 4;
+}
+.shelf-fact-text {
+  position: absolute;
+  left: 50%;
+  bottom: 176px;
+  width: 150px;
+  max-height: 0;
+  overflow: hidden;
+  transform: translateX(-50%) translateY(8px);
+  border-radius: 8px;
+  padding: 0 12px;
+  background: #fffdf7;
+  color: var(--ink);
+  box-shadow: 0 10px 24px rgba(24,91,120,.12);
+  font-size: 11px;
+  line-height: 1.45;
+  text-align: center;
+  opacity: 0;
+  transition: max-height 220ms ease, opacity 180ms ease, transform 220ms ease, padding 220ms ease;
+  z-index: 5;
+}
+.shelf-piece.fact-open .shelf-fact-text {
+  max-height: 110px;
+  transform: translateX(-50%) translateY(0);
+  padding: 10px 12px;
+  opacity: 1;
 }
 .timeline {
   padding-top: 10px;
@@ -1295,6 +1344,24 @@ footer a:hover { color: var(--ink); }
     bottom: 74px;
     width: 90%;
     height: 180px;
+    grid-template-columns: repeat(5, 78px);
+    gap: 2px;
+    overflow-x: auto;
+    overflow-y: visible;
+  }
+  .shelf-piece {
+    width: 78px;
+  }
+  .shelf-piece svg {
+    width: 78px;
+    height: 130px;
+  }
+  .shelf-fact-toggle {
+    width: 76px;
+  }
+  .shelf-fact-text {
+    width: 118px;
+    font-size: 10px;
   }
   .pottery-fact {
     right: 5%;

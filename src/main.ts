@@ -357,11 +357,11 @@ dialog.addEventListener('click', (event) => {
 })
 
 const potteryPieces = [
-  { name: 'vase', fact: 'I make pottery for fun. Clay, messy hands, and a little happy experimentation.' },
-  { name: 'mug', fact: 'I love the outdoors — camping, hiking, snowboarding, and long weekend escapes.' },
-  { name: 'bowl', fact: 'I enjoy making things by hand: painting, baking, and playful creative projects.' },
-  { name: 'plate', fact: 'Fishing, games, and neighborhood walks are a few of my favorite little joys.' },
-  { name: 'vase', fact: 'I approach life and work as a curious, thoughtful, and team-minded person.' },
+  { name: 'vase', color: 'terra', fact: 'I make pottery for fun. Clay, messy hands, and a little happy experimentation.' },
+  { name: 'mug', color: 'sage', fact: 'I love the outdoors — camping, hiking, snowboarding, and long weekend escapes.' },
+  { name: 'bowl', color: 'sand', fact: 'I enjoy making things by hand: painting, baking, and playful creative projects.' },
+  { name: 'plate', color: 'blue', fact: 'Fishing, games, and neighborhood walks are a few of my favorite little joys.' },
+  { name: 'vase', color: 'rose', fact: 'I approach life and work as a curious, thoughtful, and team-minded person.' },
 ] as const
 
 let potteryIndex = 0
@@ -372,10 +372,18 @@ const potteryFact = document.querySelector<HTMLParagraphElement>('#pottery-fact'
 const shelfPieces = document.querySelectorAll<HTMLElement>('.shelf-piece')
 const wheelPiece = document.querySelector<HTMLElement>('.wheel-piece')!
 
-const potterySvg = (name: 'vase' | 'mug' | 'bowl' | 'plate') => {
+const potterySvg = (name: 'vase' | 'mug' | 'bowl' | 'plate', color: string) => {
+  const palette: Record<string, { light: string; mid: string; dark: string }> = {
+    terra: { light: '#e6b19a', mid: '#c58e7e', dark: '#9d6d61' },
+    sage: { light: '#cbd5c1', mid: '#94a88f', dark: '#6f866c' },
+    sand: { light: '#f1ddb8', mid: '#d9bc91', dark: '#b58e63' },
+    blue: { light: '#cfe0df', mid: '#96b8b7', dark: '#668a89' },
+    rose: { light: '#edcbc4', mid: '#d69e95', dark: '#b27870' },
+  }
+  const glaze = palette[color]
   if (name === 'mug') {
     return `<svg viewBox="0 0 180 170" role="img" aria-label="Handmade ceramic mug">
-      <defs><linearGradient id="glazeMug" x1="0" x2="1"><stop stop-color="#7e9f8a"/><stop offset=".5" stop-color="#c8d1bd"/><stop offset="1" stop-color="#718d7b"/></linearGradient></defs>
+      <defs><linearGradient id="glazeMug" x1="0" x2="1"><stop stop-color="${glaze.light}"/><stop offset=".5" stop-color="${glaze.mid}"/><stop offset="1" stop-color="${glaze.dark}"/></linearGradient></defs>
       <ellipse cx="82" cy="145" rx="62" ry="10" fill="#6d5a45" opacity=".18"/>
       <path d="M35 46h94l-8 86c-2 18-76 18-78 0Z" fill="url(#glazeMug)" stroke="#4a4a3d" stroke-width="4"/>
       <ellipse cx="82" cy="46" rx="47" ry="11" fill="#dfe4d3" stroke="#4a4a3d" stroke-width="4"/>
@@ -387,7 +395,7 @@ const potterySvg = (name: 'vase' | 'mug' | 'bowl' | 'plate') => {
   }
   if (name === 'bowl') {
     return `<svg viewBox="0 0 180 170" role="img" aria-label="Handmade ceramic bowl">
-      <defs><radialGradient id="glazeBowl"><stop stop-color="#f3dfbd"/><stop offset=".65" stop-color="#d8b98d"/><stop offset="1" stop-color="#b98d63"/></radialGradient></defs>
+      <defs><radialGradient id="glazeBowl"><stop stop-color="${glaze.light}"/><stop offset=".65" stop-color="${glaze.mid}"/><stop offset="1" stop-color="${glaze.dark}"/></radialGradient></defs>
       <ellipse cx="90" cy="148" rx="68" ry="10" fill="#6d5a45" opacity=".18"/>
       <path d="M24 58c8 62 27 84 66 84s58-22 66-84Z" fill="url(#glazeBowl)" stroke="#5a4b3a" stroke-width="4"/>
       <ellipse cx="90" cy="58" rx="66" ry="18" fill="#7a6047" stroke="#5a4b3a" stroke-width="4"/>
@@ -397,7 +405,7 @@ const potterySvg = (name: 'vase' | 'mug' | 'bowl' | 'plate') => {
   }
   if (name === 'plate') {
     return `<svg viewBox="0 0 180 170" role="img" aria-label="Handmade ceramic plate">
-      <defs><radialGradient id="glazePlate"><stop stop-color="#fffaf0"/><stop offset=".7" stop-color="#eee3c8"/><stop offset="1" stop-color="#b8a58a"/></radialGradient></defs>
+      <defs><radialGradient id="glazePlate"><stop stop-color="${glaze.light}"/><stop offset=".7" stop-color="${glaze.mid}"/><stop offset="1" stop-color="${glaze.dark}"/></radialGradient></defs>
       <ellipse cx="90" cy="145" rx="67" ry="9" fill="#6d5a45" opacity=".16"/>
       <ellipse cx="90" cy="88" rx="78" ry="49" fill="url(#glazePlate)" stroke="#5a4b3a" stroke-width="4"/>
       <ellipse cx="90" cy="88" rx="55" ry="31" fill="#fff9eb" stroke="#b89d78" stroke-width="3"/>
@@ -406,7 +414,7 @@ const potterySvg = (name: 'vase' | 'mug' | 'bowl' | 'plate') => {
     </svg>`
   }
   return `<svg viewBox="0 0 180 170" role="img" aria-label="Handmade ceramic vase">
-    <defs><linearGradient id="glazeVase" x1=".2" x2=".8"><stop stop-color="#dba99a"/><stop offset=".45" stop-color="#c58e7e"/><stop offset="1" stop-color="#9d6d61"/></linearGradient></defs>
+    <defs><linearGradient id="glazeVase" x1=".2" x2=".8"><stop stop-color="${glaze.light}"/><stop offset=".45" stop-color="${glaze.mid}"/><stop offset="1" stop-color="${glaze.dark}"/></linearGradient></defs>
     <ellipse cx="90" cy="150" rx="58" ry="9" fill="#6d5a45" opacity=".16"/>
     <path d="M68 18h44l-5 27c18 14 29 32 25 58-5 35-24 49-42 49S53 137 48 103c-4-26 7-44 25-58Z" fill="url(#glazeVase)" stroke="#5a4b3a" stroke-width="4"/>
     <ellipse cx="90" cy="18" rx="22" ry="7" fill="#7d5d50" stroke="#5a4b3a" stroke-width="4"/>
@@ -422,13 +430,30 @@ potteryButton.addEventListener('click', () => {
   void potteryStudio.offsetWidth
   potteryStudio.classList.add('is-making')
   potteryStudio.dataset.piece = potteryPieces[potteryIndex].name
-  wheelPiece.innerHTML = potterySvg(potteryPieces[potteryIndex].name)
+  wheelPiece.innerHTML = potterySvg(potteryPieces[potteryIndex].name, potteryPieces[potteryIndex].color)
 
   window.setTimeout(() => {
     const shelfPiece = shelfPieces[potteryIndex]
     shelfPiece.className = `shelf-piece is-made piece-${potteryPieces[potteryIndex].name}`
-    shelfPiece.innerHTML = potterySvg(potteryPieces[potteryIndex].name)
+    shelfPiece.innerHTML = `
+      ${potterySvg(potteryPieces[potteryIndex].name, potteryPieces[potteryIndex].color)}
+      <button class="shelf-fact-toggle" type="button" aria-expanded="false">
+        <span>Piece ${potteryIndex + 1}</span>
+        <span aria-hidden="true">＋</span>
+      </button>
+      <span class="shelf-fact-text">${potteryPieces[potteryIndex].fact}</span>
+    `
     shelfPiece.setAttribute('aria-hidden', 'false')
+    shelfPiece.querySelector<HTMLButtonElement>('.shelf-fact-toggle')!.addEventListener('click', (event) => {
+      event.stopPropagation()
+      const button = event.currentTarget as HTMLButtonElement
+      const isOpen = button.getAttribute('aria-expanded') === 'true'
+      button.setAttribute('aria-expanded', String(!isOpen))
+      shelfPiece.classList.toggle('fact-open', !isOpen)
+      potteryFact.textContent = isOpen
+        ? 'Five little pieces. Five things about Cassidy.'
+        : potteryPieces[potteryIndex].fact
+    })
     potteryCount.textContent = String(potteryIndex + 1)
     potteryFact.textContent = potteryPieces[potteryIndex].fact
     potteryStudio.classList.remove('is-making')
