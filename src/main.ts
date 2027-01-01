@@ -426,22 +426,23 @@ const potterySvg = (name: 'vase' | 'mug' | 'bowl' | 'plate', color: string) => {
 potteryButton.addEventListener('click', () => {
   if (potteryIndex >= potteryPieces.length) return
 
+  const pieceIndex = potteryIndex
   potteryStudio.classList.remove('is-making')
   void potteryStudio.offsetWidth
   potteryStudio.classList.add('is-making')
-  potteryStudio.dataset.piece = potteryPieces[potteryIndex].name
-  wheelPiece.innerHTML = potterySvg(potteryPieces[potteryIndex].name, potteryPieces[potteryIndex].color)
+  potteryStudio.dataset.piece = potteryPieces[pieceIndex].name
+  wheelPiece.innerHTML = potterySvg(potteryPieces[pieceIndex].name, potteryPieces[pieceIndex].color)
 
   window.setTimeout(() => {
-    const shelfPiece = shelfPieces[potteryIndex]
-    shelfPiece.className = `shelf-piece is-made piece-${potteryPieces[potteryIndex].name}`
+    const shelfPiece = shelfPieces[pieceIndex]
+    shelfPiece.className = `shelf-piece is-made piece-${potteryPieces[pieceIndex].name}`
     shelfPiece.innerHTML = `
-      ${potterySvg(potteryPieces[potteryIndex].name, potteryPieces[potteryIndex].color)}
+      ${potterySvg(potteryPieces[pieceIndex].name, potteryPieces[pieceIndex].color)}
       <button class="shelf-fact-toggle" type="button" aria-expanded="false">
-        <span>Piece ${potteryIndex + 1}</span>
+        <span>Piece ${pieceIndex + 1}</span>
         <span aria-hidden="true">＋</span>
       </button>
-      <span class="shelf-fact-text">${potteryPieces[potteryIndex].fact}</span>
+      <span class="shelf-fact-text">${potteryPieces[pieceIndex].fact}</span>
     `
     shelfPiece.setAttribute('aria-hidden', 'false')
     shelfPiece.querySelector<HTMLButtonElement>('.shelf-fact-toggle')!.addEventListener('click', (event) => {
@@ -452,7 +453,7 @@ potteryButton.addEventListener('click', () => {
       shelfPiece.classList.toggle('fact-open', !isOpen)
       potteryFact.textContent = isOpen
         ? 'Five little pieces. Five things about Cassidy.'
-        : potteryPieces[potteryIndex].fact
+        : potteryPieces[pieceIndex].fact
     })
     potteryCount.textContent = String(potteryIndex + 1)
     potteryFact.textContent = potteryPieces[potteryIndex].fact
