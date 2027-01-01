@@ -243,9 +243,15 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
         <div class="studio-wheel" aria-label="Pottery wheel">
           <span class="wheel-kneading" aria-hidden="true"></span>
           <span class="wheel-clay" aria-hidden="true"></span>
+          <span class="wheel-hands" aria-hidden="true">
+            <svg viewBox="0 0 220 130" role="img">
+              <path d="M12 88c24-28 43-44 67-55 12-6 22 10 12 20l-25 30c-9 11-32 28-54 20Z" fill="#e9ae91"/>
+              <path d="M208 88c-24-28-43-44-67-55-12-6-22 10-12 20l25 30c9 11 32 28 54 20Z" fill="#e9ae91"/>
+              <path d="M65 65c12 5 22 14 31 24M155 65c-12 5-22 14-31 24" fill="none" stroke="#c98b70" stroke-width="4" stroke-linecap="round"/>
+              <path d="M48 51c14 2 26 9 36 20M172 51c-14 2-26 9-36 20" fill="none" stroke="#f4cab5" stroke-width="5" stroke-linecap="round"/>
+            </svg>
+          </span>
           <span class="wheel-piece wheel-piece-vase" aria-hidden="true">
-            <span class="piece-neck"></span>
-            <span class="piece-body"></span>
           </span>
         </div>
         <button class="make-pottery" type="button">
@@ -364,6 +370,50 @@ const potteryButton = document.querySelector<HTMLButtonElement>('.make-pottery')
 const potteryCount = document.querySelector<HTMLSpanElement>('#pottery-count')!
 const potteryFact = document.querySelector<HTMLParagraphElement>('#pottery-fact')!
 const shelfPieces = document.querySelectorAll<HTMLElement>('.shelf-piece')
+const wheelPiece = document.querySelector<HTMLElement>('.wheel-piece')!
+
+const potterySvg = (name: 'vase' | 'mug' | 'bowl' | 'plate') => {
+  if (name === 'mug') {
+    return `<svg viewBox="0 0 180 170" role="img" aria-label="Handmade ceramic mug">
+      <defs><linearGradient id="glazeMug" x1="0" x2="1"><stop stop-color="#7e9f8a"/><stop offset=".5" stop-color="#c8d1bd"/><stop offset="1" stop-color="#718d7b"/></linearGradient></defs>
+      <ellipse cx="82" cy="145" rx="62" ry="10" fill="#6d5a45" opacity=".18"/>
+      <path d="M35 46h94l-8 86c-2 18-76 18-78 0Z" fill="url(#glazeMug)" stroke="#4a4a3d" stroke-width="4"/>
+      <ellipse cx="82" cy="46" rx="47" ry="11" fill="#dfe4d3" stroke="#4a4a3d" stroke-width="4"/>
+      <ellipse cx="82" cy="46" rx="38" ry="7" fill="#5f6d61"/>
+      <path d="M128 67c35-3 36 54 2 62" fill="none" stroke="#4a4a3d" stroke-width="10"/>
+      <path d="M128 76c22-1 23 35 5 42" fill="none" stroke="#c8d1bd" stroke-width="5"/>
+      <path d="M48 64c13 48 7 60 12 70M109 63c-9 47-5 61-10 71" fill="none" stroke="#edf0df" stroke-width="3" opacity=".65"/>
+    </svg>`
+  }
+  if (name === 'bowl') {
+    return `<svg viewBox="0 0 180 170" role="img" aria-label="Handmade ceramic bowl">
+      <defs><radialGradient id="glazeBowl"><stop stop-color="#f3dfbd"/><stop offset=".65" stop-color="#d8b98d"/><stop offset="1" stop-color="#b98d63"/></radialGradient></defs>
+      <ellipse cx="90" cy="148" rx="68" ry="10" fill="#6d5a45" opacity=".18"/>
+      <path d="M24 58c8 62 27 84 66 84s58-22 66-84Z" fill="url(#glazeBowl)" stroke="#5a4b3a" stroke-width="4"/>
+      <ellipse cx="90" cy="58" rx="66" ry="18" fill="#7a6047" stroke="#5a4b3a" stroke-width="4"/>
+      <ellipse cx="90" cy="58" rx="52" ry="11" fill="#c5a77c"/>
+      <path d="M43 92c25 28 69 28 94 0" fill="none" stroke="#eed7ac" stroke-width="5" opacity=".8"/>
+    </svg>`
+  }
+  if (name === 'plate') {
+    return `<svg viewBox="0 0 180 170" role="img" aria-label="Handmade ceramic plate">
+      <defs><radialGradient id="glazePlate"><stop stop-color="#fffaf0"/><stop offset=".7" stop-color="#eee3c8"/><stop offset="1" stop-color="#b8a58a"/></radialGradient></defs>
+      <ellipse cx="90" cy="145" rx="67" ry="9" fill="#6d5a45" opacity=".16"/>
+      <ellipse cx="90" cy="88" rx="78" ry="49" fill="url(#glazePlate)" stroke="#5a4b3a" stroke-width="4"/>
+      <ellipse cx="90" cy="88" rx="55" ry="31" fill="#fff9eb" stroke="#b89d78" stroke-width="3"/>
+      <ellipse cx="90" cy="88" rx="38" ry="18" fill="#d9aa83" opacity=".55"/>
+      <circle cx="61" cy="74" r="4" fill="#718d7b"/><circle cx="119" cy="94" r="5" fill="#718d7b"/><circle cx="91" cy="104" r="3" fill="#718d7b"/>
+    </svg>`
+  }
+  return `<svg viewBox="0 0 180 170" role="img" aria-label="Handmade ceramic vase">
+    <defs><linearGradient id="glazeVase" x1=".2" x2=".8"><stop stop-color="#dba99a"/><stop offset=".45" stop-color="#c58e7e"/><stop offset="1" stop-color="#9d6d61"/></linearGradient></defs>
+    <ellipse cx="90" cy="150" rx="58" ry="9" fill="#6d5a45" opacity=".16"/>
+    <path d="M68 18h44l-5 27c18 14 29 32 25 58-5 35-24 49-42 49S53 137 48 103c-4-26 7-44 25-58Z" fill="url(#glazeVase)" stroke="#5a4b3a" stroke-width="4"/>
+    <ellipse cx="90" cy="18" rx="22" ry="7" fill="#7d5d50" stroke="#5a4b3a" stroke-width="4"/>
+    <ellipse cx="90" cy="18" rx="14" ry="4" fill="#4e4038"/>
+    <path d="M62 89c18 20 38 21 56 0M55 121c23 19 47 18 70-2" fill="none" stroke="#edc4b5" stroke-width="4" opacity=".78"/>
+  </svg>`
+}
 
 potteryButton.addEventListener('click', () => {
   if (potteryIndex >= potteryPieces.length) return
@@ -372,10 +422,12 @@ potteryButton.addEventListener('click', () => {
   void potteryStudio.offsetWidth
   potteryStudio.classList.add('is-making')
   potteryStudio.dataset.piece = potteryPieces[potteryIndex].name
+  wheelPiece.innerHTML = potterySvg(potteryPieces[potteryIndex].name)
 
   window.setTimeout(() => {
     const shelfPiece = shelfPieces[potteryIndex]
     shelfPiece.className = `shelf-piece is-made piece-${potteryPieces[potteryIndex].name}`
+    shelfPiece.innerHTML = potterySvg(potteryPieces[potteryIndex].name)
     shelfPiece.setAttribute('aria-hidden', 'false')
     potteryCount.textContent = String(potteryIndex + 1)
     potteryFact.textContent = potteryPieces[potteryIndex].fact
