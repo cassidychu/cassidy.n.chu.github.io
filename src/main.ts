@@ -63,16 +63,19 @@ const skills = [
 ] as const
 
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
-  <main>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <main id="main-content">
     <nav class="nav" aria-label="Primary navigation">
       <a class="brand" href="#top" aria-label="Cassidy Chu, back to top">
         <img src="${logoUrl}" alt="" />
       </a>
       <div class="nav-links">
         <a href="#experience">Experience</a>
+        <a href="#education">Education</a>
         <a href="#projects">Projects</a>
         <a href="#skills">Skills</a>
         <a href="#about">About</a>
+        <a href="https://cassidychu.github.io/Resume.pdf" target="_blank" rel="noreferrer">Resume</a>
         <a class="nav-contact" href="#contact">Let's chat</a>
       </div>
     </nav>
@@ -133,6 +136,11 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           <a href="https://github.com/cassidychu" target="_blank" rel="noreferrer">GitHub <span>↗</span></a>
           <a href="https://www.linkedin.com/in/cassidy-chu-500b8a1b5" target="_blank" rel="noreferrer">LinkedIn <span>↗</span></a>
           <a href="https://cassidychu.github.io/Resume.pdf" target="_blank" rel="noreferrer">Resume <span>↓</span></a>
+        </div>
+        <div class="hero-summary" aria-label="At a glance">
+          <div><strong>SJSU</strong><span>Bachelor of Science</span></div>
+          <div><strong>Software</strong><span>Engineering &amp; UI/UX</span></div>
+          <div><strong>Portfolio</strong><span>Experience, projects &amp; skills</span></div>
         </div>
         <div class="hero-footer">
           <p>Software engineer focused on creating useful, accessible, and memorable products.</p>
@@ -329,6 +337,25 @@ const revealMahjongHero = () => {
 
 tilePile.setAttribute('aria-expanded', 'false')
 tilePile.addEventListener('click', revealMahjongHero)
+
+heroContent.setAttribute('aria-hidden', 'false')
+
+const navLinks = Array.from(document.querySelectorAll<HTMLAnchorElement>('.nav-links a[href^="#"]'))
+const observedSections = ['experience', 'education', 'projects', 'skills', 'about', 'contact']
+  .map((id) => document.querySelector<HTMLElement>(`#${id}`))
+  .filter((section): section is HTMLElement => Boolean(section))
+
+const navObserver = new IntersectionObserver((entries) => {
+  const visible = entries
+    .filter((entry) => entry.isIntersecting)
+    .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0]
+  if (!visible) return
+  navLinks.forEach((link) => {
+    link.classList.toggle('is-active', link.getAttribute('href') === `#${visible.target.id}`)
+  })
+}, { rootMargin: '-20% 0px -55% 0px', threshold: [0.05, 0.25, 0.5] })
+
+observedSections.forEach((section) => navObserver.observe(section))
 
 const dialog = document.querySelector<HTMLDialogElement>('#project-dialog')!
 const dialogNumber = document.querySelector<HTMLParagraphElement>('#project-dialog-number')!
