@@ -180,10 +180,9 @@ document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
           </svg>
         </div>
         <div>
-          <p class="timeline-period">Degree details</p>
+          <p class="timeline-period">Graduated December 2024</p>
           <h2>San Jose State University</h2>
-          <p class="timeline-place">Degree, Major, or Certificate</p>
-          <p>Add your graduation date and a few details that shaped your experience.</p>
+          <p class="timeline-place">Bachelor of Science in Software Engineering</p>
         </div>
       </article>
     </section>
